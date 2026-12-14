@@ -1,0 +1,47 @@
+{
+  "model_info": {
+    "model_name": "bert-base-uncased",
+    "num_labels": 2,
+    "batch_size": 16,
+    "epochs": 2,
+    "seed": 42,
+    "device": "mps",
+    "training_date": "2025-12-05T17:22:44.390337"
+  },
+  "dataset_info": {
+    "train_size": 795,
+    "test_size": 141,
+    "train_positive": 397,
+    "train_negative": 398,
+    "test_positive": 70,
+    "test_negative": 71
+  },
+  "training_stats": [
+    {
+      "epoch": 1,
+      "Training Loss": 0.2632660995423794,
+      "Training Accuracy": 0.9320754716981132,
+      "Training Precision": 0.8960739030023095,
+      "Training Recall": 0.9773299748110831,
+      "Training F1": 0.9349397590361446,
+      "Validation Loss": 0.05113748461008072,
+      "Validation Accuracy": 0.9929078014184397,
+      "Validation Precision": 0.9859154929577465,
+      "Validation Recall": 1.0,
+      "Validation F1": 0.9929078014184397
+    },
+    {
+      "epoch": 2,
+      "Training Loss": 0.14447761586867272,
+      "Training Accuracy": 0.9962264150943396,
+      "Training Precision": 0.9925,
+      "Training Recall": 1.0,
+      "Training F1": 0.9962358845671268,
+      "Validation Loss": 0.03440708667039871,
+      "Validation Accuracy": 0.9929078014184397,
+      "Validation Precision": 0.9859154929577465,
+      "Validation Recall": 1.0,
+      "Validation F1": 0.9929078014184397
+    }
+  ]
+}
