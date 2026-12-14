@@ -1,10 +1,13 @@
+from pathlib import Path
 import torch
 from transformers import BertForSequenceClassification, BertTokenizer
 
-from binary_classifier.data.inference_test_data import sample_texts
+from dch_classifier.dch_0_prototype.data.inference_test_data import sample_texts
+
+HERE = Path(__file__).parent
 
 # Load the saved model
-model_path = 'models/bert_classifier'
+model_path = HERE / 'models/bert_classifier'
 model = BertForSequenceClassification.from_pretrained(model_path)
 tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
 

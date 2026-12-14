@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
-from binary_classifier.load_data import load_all_data
+from dch_classifier.dch_0_prototype.load_data import load_all_data
 
 texts, labels = load_all_data()
 

@@ -1,13 +1,16 @@
+from pathlib import Path
 import numpy as np
 import time
 import pandas as pd
 from tqdm import tqdm
 from transformers import pipeline
 
+HERE = Path(__file__).parent
+
 classifier = pipeline("zero-shot-classification",
                       model="facebook/bart-large-mnli")
 
-df = pd.read_csv("data/maybe_not_ch.csv")
+df = pd.read_csv(HERE / "data/maybe_not_ch.csv")
 df = df.replace({np.nan: None})
 
 
@@ -33,8 +36,8 @@ tqdm.pandas(desc="Classifying abstracts")
 df[['prediction', 'confidence_abstract']] = df.apply(
     lambda row: pd.Series(classify_row(row)), axis=1
 )
-df.to_csv("data/maybe_not_ch_classified.csv", index=False)
+df.to_csv(HERE / "data/maybe_not_ch_classified.csv", index=False)
 print("took", time.time() - start)
 
-df = pd.read_csv("data/maybe_not_ch_classified.csv")
-df[df['prediction'] == 'no'][['title', 'abstract', 'confidence_abstract']].to_csv("data/not_ch_subset.csv", index=False)
+df = pd.read_csv(HERE / "data/maybe_not_ch_classified.csv")
+df[df['prediction'] == 'no'][['title', 'abstract', 'confidence_abstract']].to_csv(HERE / "data/not_ch_subset.csv", index=False)

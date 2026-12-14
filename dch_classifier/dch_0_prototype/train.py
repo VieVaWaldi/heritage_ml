@@ -1,3 +1,4 @@
+from pathlib import Path
 import datetime
 import json
 import time
@@ -11,8 +12,10 @@ from torch.optim import AdamW
 from torch.utils.data import DataLoader
 from transformers import BertForSequenceClassification
 
-from load_data import load_all_data
-from torch_utils.Dataset import TextDataset
+from dch_classifier.dch_0_prototype.load_data import load_all_data
+from common.torch_utils.Dataset import TextDataset
+
+HERE = Path(__file__).parent
 
 torch.cuda.empty_cache()
 device = 'mps' if torch.backends.mps.is_available() else 'cpu'
@@ -165,7 +168,7 @@ print(df_statistics)
 
 """ Save Model and Results """
 
-model_save_path = 'models/bert_classifier'
+model_save_path = HERE / 'models/bert_classifier'
 model.save_pretrained(model_save_path)
 print(f"\nModel saved to {model_save_path}")
 
@@ -190,7 +193,7 @@ results = {
     'training_stats': training_stats
 }
 
-results_path = 'models/training_results.json'
+results_path = HERE / 'models/training_results.json'
 with open(results_path, 'w') as f:
     json.dump(results, f, indent=2)
 print(f"Training results saved to {results_path}")

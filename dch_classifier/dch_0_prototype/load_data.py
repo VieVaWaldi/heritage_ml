@@ -1,10 +1,13 @@
+from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 from typing import List, Tuple
 import pandas as pd
 
+HERE = Path(__file__).parent
 
-def load_cindy_data(file_path: str = "data/cindy_abstracts.xml") -> List[Tuple[str, str, int]]:
+
+def load_cindy_data(file_path: Path = HERE / "data/cindy_abstracts.xml") -> List[Tuple[str, str, int]]:
     tree = ET.parse(file_path)
     root = tree.getroot()
 
@@ -23,7 +26,7 @@ def load_cindy_data(file_path: str = "data/cindy_abstracts.xml") -> List[Tuple[s
     return results
 
 
-def load_negative_data(file_path: str = "data/bert_classified_not_ch_subset.csv") -> List[Tuple[str, str, int]]:
+def load_negative_data(file_path: Path = HERE / "data/bert_classified_not_ch_subset.csv") -> List[Tuple[str, str, int]]:
     df = pd.read_csv(file_path)
 
     results: List[Tuple[str, str, int]] = []
@@ -39,8 +42,8 @@ def load_negative_data(file_path: str = "data/bert_classified_not_ch_subset.csv"
 
 
 def load_all_data(
-        positive_path: str = "data/cindy_abstracts.xml",
-        negative_path: str = "data/bert_classified_not_ch_subset.csv"
+        positive_path: Path = HERE / "data/cindy_abstracts.xml",
+        negative_path: Path = HERE / "data/bert_classified_not_ch_subset.csv"
 ) -> Tuple[List[str], List[int]]:
     """Load both positive and negative data, returning texts and labels separately."""
     positive_data = load_cindy_data(positive_path)
